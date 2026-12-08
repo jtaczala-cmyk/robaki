@@ -362,7 +362,20 @@
     }
   /* stop60 flags v1 */#langSw .ibtn{line-height:1}#langSw .ibtn::before{content:'';display:block;width:16px;height:11px;margin:0 auto 2px;border-radius:2px;background:no-repeat center/100% 100%;box-shadow:0 0 0 1px rgba(0,0,0,.5)}#langSw [data-lang=pl]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Crect width='16' height='10' fill='%23fff'/%3E%3Crect y='5' width='16' height='5' fill='%23dc143c'/%3E%3C/svg%3E")}#langSw [data-lang=en]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30' preserveAspectRatio='none'%3E%3Crect width='60' height='30' fill='%23012169'/%3E%3Cpath d='M0 0l60 30M60 0L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0l60 30M60 0L0 30' stroke='%23c8102e' stroke-width='2.4'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23c8102e' stroke-width='6'/%3E%3C/svg%3E")}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Sneaky Bugs", "url": "https://stop60.no/robaki/", "description": "Darmowa gra bez reklam w przeglądarce: nocny truck park, 60 sekund, czarne robaki o czerwonych oczach. Bez konta – zagraj w Sneaky Bugs.", "image": "https://stop60.no/robaki/intro.jpg", "inLanguage": ["pl", "en"], "genre": ["Arcade"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "playMode": "SinglePlayer", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}, "publisher": {"@type": "Organization", "name": "Stop60", "url": "https://stop60.no/"}, "copyrightYear": 2026}</script></head>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Sneaky Bugs", "url": "https://stop60.no/robaki/", "description": "Darmowa gra bez reklam w przeglądarce: nocny truck park, 60 sekund, czarne robaki o czerwonych oczach. Bez konta – zagraj w Sneaky Bugs.", "image": "https://stop60.no/robaki/intro.jpg", "inLanguage": ["pl", "en"], "genre": ["Arcade"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "playMode": "SinglePlayer", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}, "publisher": {"@type": "Organization", "name": "Stop60", "url": "https://stop60.no/"}, "copyrightYear": 2026}</script><link rel="stylesheet" href="/assets/s60-start.css?v=1">
+<style>
+/* ===== Robaki (Sneaky Bugs): round car-style START in the menu =====
+   Robaki's .btn is a slanted parallelogram (clip-path) -> unclip the round button.
+   The old v4.5 shine sweep (::after) would cross the power icon -> off for the round button. */
+button#startBtn.s60-start{clip-path:none!important;flex:none!important;overflow:visible!important;margin:6px 8px 6px 0!important;--s60-size:140px}
+button#startBtn.s60-start::after{display:none!important}
+.menu .btnrow{align-items:center!important}
+/* short phones: a bit smaller so the menu (incl. nick + consent) still fits one screen */
+@media (max-height:760px){button#startBtn.s60-start{--s60-size:120px}}
+@media (max-height:660px){button#startBtn.s60-start{--s60-size:100px}}
+@media (orientation:landscape) and (max-height:520px){button#startBtn.s60-start{--s60-size:60px;margin:2px 8px 2px 0!important}}
+</style>
+</head>
 <body>
   <div id="wrap">
     <div id="stage">
@@ -423,7 +436,7 @@
         <p class="best" id="bestMenu"></p>
         <p id="startErr" role="alert" style="color:#ffb1bb;font-size:13px;font-weight:700;margin:4px 0;text-align:center" hidden></p>
         <div class="btnrow">
-          <button id="startBtn" class="btn" type="button" data-i18n="start">START</button>
+          <button id="startBtn" class="btn s60-start" type="button" data-i18n="start">START</button>
           <button id="rankBtn" class="btn ghost" type="button" data-i18n="ranking">RANKING</button>
         </div>
         <p class="legal">© 2026 Stop60 · <a href="/robaki/prywatnosc/" target="_blank" rel="noopener" data-i18n="privacy" data-i18n-href="privacyHref">Prywatność</a> · <a href="/robaki/informacje/" target="_blank" rel="noopener" data-i18n="terms" data-i18n-href="termsHref">Zasady i licencje</a> · <a href="#o-grze">O grze</a></p>
