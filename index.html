@@ -107,7 +107,8 @@
           overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
     .ov > :first-child { margin-top: auto; } .ov > :last-child { margin-bottom: auto; }
     .ov.dim { background: var(--bg-lines), linear-gradient(180deg, rgba(28,21,24,.9), rgba(53,27,32,.92)); }
-    .logo { display: flex; flex-direction: column; align-items: center; line-height: 1; margin-bottom: 6px; }
+    .logo { display: flex; flex-direction: column; align-items: center; line-height: 1; margin: 0 0 6px; }
+    h1.logo { font-weight: inherit; font-size: inherit; color: inherit; }
     .logo-top { font-family: var(--font-title); font-size: clamp(26px, 8vw, 40px); color: var(--c-pink); transform: rotate(-4deg); letter-spacing: 1px; text-shadow: 0 3px 0 var(--c-ink); }
     .logo-main { font-family: var(--font-heavy); font-size: clamp(38px, 12.5vw, 66px); letter-spacing: 1px; text-transform: uppercase; transform: skewX(-10deg); text-shadow: 0 4px 0 var(--c-red), 0 8px 18px rgba(0,0,0,.6); }
     #langSw { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); left: calc(10px + env(safe-area-inset-left, 0px)); display: flex; gap: 4px; z-index: 5; }
@@ -118,7 +119,7 @@
     .legal { font-size: 11px !important; color: var(--c-muted); margin: 8px 0 0 !important; letter-spacing: .3px; }
     .legal a { color: var(--c-white); text-decoration: underline; display: inline-block; padding: 8px 2px; margin: -8px 0; }
     .logo-sub { margin-top: 8px; font-weight: 600; font-size: 13px; letter-spacing: 3px; padding: 3px 12px; background: var(--c-white); color: var(--c-ink); transform: skewX(-12deg); }
-    h1.head { font-family: var(--font-heavy); font-weight: 400; font-size: clamp(38px, 12vw, 64px); line-height: 1.02; text-transform: uppercase; transform: skewX(-8deg); text-shadow: 0 4px 0 var(--c-red), 0 8px 16px rgba(0,0,0,.6); }
+    .head { font-family: var(--font-heavy); font-weight: 400; font-size: clamp(38px, 12vw, 64px); line-height: 1.02; text-transform: uppercase; transform: skewX(-8deg); text-shadow: 0 4px 0 var(--c-red), 0 8px 16px rgba(0,0,0,.6); }
     .kicker { font-family: var(--font-title); color: var(--c-pink); font-size: 20px; transform: rotate(-3deg); }
     .ov p { max-width: 520px; line-height: 1.4; margin: 6px 0; font-size: clamp(13px, 3.7vw, 16px); letter-spacing: .3px; }
     .checks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 12px 0 6px; max-width: 360px; width: 100%; }
@@ -217,11 +218,11 @@
       #end-overlay > #endSend { grid-column: 2; grid-row: 7; margin: 4px 0 0 !important; }
       #end-overlay > .btnrow { grid-row: 7; }
       #end-overlay .btn { margin-top: 6px; min-height: 44px; padding: 10px 18px; font-size: 16px; min-width: 140px; }
-      #end-overlay h1.head { font-size: 38px; } #end-overlay .kicker { font-size: 16px; } #end-overlay p { margin: 2px 0; font-size: 12px; }
+      #end-overlay .head { font-size: 38px; } #end-overlay .kicker { font-size: 16px; } #end-overlay p { margin: 2px 0; font-size: 12px; }
       .scorebig { margin: 2px 0 0; } .scorebig b { font-size: 40px; }
       .stats { margin: 4px 0; } .stats div { padding: 3px 2px 4px; } .stats b { font-size: 16px; }
       .rank li { padding: 3px 10px 3px 0; font-size: 14px; } .rank li .pos { margin: -3px 0; }
-      #rank-overlay h1.head, #pause-overlay h1.head { font-size: 40px; }
+      #rank-overlay .head, #pause-overlay .head { font-size: 40px; }
     }
 
     /* ===== v4.4 menu: one screen, no scrolling (portrait grid / landscape 3 columns) + QR ===== */
@@ -403,12 +404,12 @@ button#startBtn.s60-start::after{display:none!important}
       <div id="title-overlay" class="ov cold">
         <div class="menu" id="menu">
         <div class="mA">
-        <div class="logo">
+        <h1 class="logo">
           <span class="logo-top">Sneaky</span>
           <span class="logo-main">BUGS</span>
           <span class="logo-pl" data-i18n="logoPl">Atak Czarnych Robaków</span>
           <span class="logo-sub" data-i18n="logoSub">NOCNY TRUCK PARK · 60 S</span>
-        </div>
+        </h1>
         <ul class="checks">
           <li><span data-i18n="chk1">60 s + premie</span><i>✓</i></li>
           <li><span data-i18n="chk2">Fale 6·8·10·12…</span><i>✓</i></li>
@@ -453,7 +454,7 @@ button#startBtn.s60-start::after{display:none!important}
       <div id="toast" role="status" aria-live="polite"></div>
       <div id="rank-overlay" class="ov" style="display:none">
         <div class="kicker" data-i18n="rankKicker">Najlepsi kierowcy</div>
-        <h1 class="head" data-i18n="rankHead">RANKING</h1>
+        <h2 class="head" data-i18n="rankHead">RANKING</h2>
         <div class="rank" id="rankList"></div>
         <p class="send" id="rankNote"></p>
         <button id="rankBack" class="btn ghost" type="button" data-i18n="back">WRÓĆ</button>
@@ -461,7 +462,7 @@ button#startBtn.s60-start::after{display:none!important}
 
       <div id="end-overlay" class="ov" style="display:none">
         <div class="kicker" id="endKicker" data-i18n="endKicker">Koniec rundy</div>
-        <h1 class="head" id="endTitle" data-i18n="endTitle">KONIEC</h1>
+        <h2 class="head" id="endTitle" data-i18n="endTitle">KONIEC</h2>
         <p id="endMsg"></p>
         <div class="scorebig"><small id="endNick"></small><b id="endScore">0</b><span data-i18n="points">PUNKTÓW</span><!-- v4.8-share-grid --><pre id="endGrid" role="button" tabindex="0"></pre></div>
         <div class="bestrow"><p class="best" id="endBest"></p><button type="button" class="shbtn" id="endShare"><svg class="shico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span data-i18n="shareScore">Udostępnij wynik</span></button></div>
@@ -480,7 +481,7 @@ button#startBtn.s60-start::after{display:none!important}
 
       <div id="pause-overlay" class="ov dim" style="display:none">
         <div class="kicker" data-i18n="pKicker">Silnik na luzie</div>
-        <h1 class="head" data-i18n="pHead">PAUZA</h1>
+        <h2 class="head" data-i18n="pHead">PAUZA</h2>
         <p data-i18n="pText">Robaki czekają…</p>
         <button id="resumeBtn" class="btn" type="button" data-i18n="resume">GRAJ DALEJ</button>
         <button id="quitBtn" class="btn ghost" type="button" data-i18n="quit">WYJDŹ DO MENU</button>
@@ -1917,7 +1918,7 @@ if (gcOn) {
     q.classList.remove('inl'); q.classList.add('show');
     if (getComputedStyle(q).position === 'absolute') {   // wide screens: QR in the corner, must not cover any end-screen content
       const r = q.getBoundingClientRect();
-      const hit = [...endOv.querySelectorAll('.kicker, h1, p, .scorebig, .stats, .evlog, .rank, .btn')].some(e => { const o = e.getBoundingClientRect(); return o.height > 0 && r.left < o.right && o.left < r.right && r.top < o.bottom && o.top < r.bottom; });
+      const hit = [...endOv.querySelectorAll('.kicker, .head, p, .scorebig, .stats, .evlog, .rank, .btn')].some(e => { const o = e.getBoundingClientRect(); return o.height > 0 && r.left < o.right && o.left < r.right && r.top < o.bottom && o.top < r.bottom; });
       if (hit || r.bottom > innerHeight || r.top < 0) { q.classList.add('inl'); if (endOv.scrollHeight > endOv.clientHeight + 1) q.classList.remove('show', 'inl'); }
     } else if (endOv.scrollHeight > endOv.clientHeight + 1) q.classList.remove('show');
   }
@@ -3016,6 +3017,7 @@ if (gcOn) {
 <!-- s60-about v1 -->
 <style>.s60about{display:none;position:fixed;inset:0;z-index:2147483000;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;background:rgba(10,9,12,.97);color:#f3efe6;font:400 16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-user-select:text;user-select:text;text-align:left;padding:max(18px,env(safe-area-inset-top)) 18px 48px}.s60about:target{display:block}.s60about .in{max-width:680px;margin:0 auto}.s60about h2{font-size:1.45em;line-height:1.2;margin:.4em 0 .5em}.s60about h3{font-size:1.08em;margin:1.3em 0 .35em}.s60about p,.s60about li{margin:.35em 0}.s60about ul{padding-left:1.2em;margin:.3em 0}.s60about a{color:#ffd36b;text-decoration:underline;text-underline-offset:2px}.s60about .x{display:inline-block;margin:0 0 6px;padding:8px 14px;border:1px solid #ffd36b;border-radius:999px;text-decoration:none;font-weight:700}.s60about .x.b{margin-top:22px}</style>
 <section class="s60about" id="o-grze" lang="pl" aria-label="O grze Robaki – Atak Czarnych Robaków" onpointerdown="event.stopPropagation()" ontouchstart="event.stopPropagation()" onkeydown="event.stopPropagation()"><div class="in"><a class="x" href="#">✕ Wróć do gry</a><h2>O grze Robaki – Atak Czarnych Robaków</h2><p>Robaki (Sneaky Bugs) to darmowa gra zręcznościowa na 60 sekund, w którą grasz od razu w przeglądarce. Jest noc na parkingu dla ciężarówek, a z ciemności wypełzają czarne robaki o czerwonych oczach. Siedzisz za kierownicą: rozjedź jak najwięcej robaków, zanim skończy się czas, i uciekaj przed ich jadem. Za rozjechane robaki dostajesz dodatkowe sekundy i nowe umiejętności, więc dobra runda może trwać dużo dłużej niż minutę.</p><h3>Jak grać</h3><ul><li>Przytrzymaj palec na ekranie – ciężarówka jedzie w to miejsce. Jedź dalej, żeby rozjeżdżać robaki.</li><li>Co 5 robaków dostajesz +1 sekundę, a co 6 robaków nową umiejętność.</li><li>Umiejętności: naprawa kabiny, +5 sekund, turbo, miażdżenie, pancerz i klakson.</li><li>Robaki przychodzą falami po 6, 8, 10, 12 i więcej, w 5 strefach parkingu.</li></ul><h3>Wskazówki</h3><p>Nie zatrzymuj się – jadącą ciężarówkę jad trafia dużo rzadziej. Przejeżdżaj przez grupy robaków zamiast gonić pojedyncze, a turbo zostaw na moment, gdy fala rozejdzie się po całym placu.</p><h3>Warto wiedzieć</h3><ul><li>Za darmo, bez reklam, bez konta i bez instalacji.</li><li>Działa na telefonie i komputerze. Możesz też sterować pochylaniem telefonu.</li><li>W grze są błyski i wybuchy.</li><li>Chcesz rywalizować? Wpisz nick i wynik do rankingu online (od 16 lat).</li></ul><h3>Inne języki</h3><p><a href="/robaki/" hreflang="pl" lang="pl">Robaki po polsku</a> · <a href="/robaki/en/" hreflang="en" lang="en">Sneaky Bugs in English</a></p><h3>Więcej darmowych gier na Stop60</h3><p><a href="/ufobang/pl/">Ufobang – kosmiczna gra zręcznościowa</a> · <a href="/hefau/pl/">Hefau – gra planszowa</a> · <a href="/logikk/pl/">Czysta logika – codzienna łamigłówka</a></p><p>Wszystkie gry po polsku: <a href="/pl/">Stop60 – darmowe gry w przeglądarce</a>.</p><a class="x b" href="#">✕ Wróć do gry</a></div></section>
+<script src="/assets/s60-next.js?v=2" defer></script>
 <script src="/assets/s60-back.js?v=2" data-game="robaki" data-pos="tr" data-dx="2" data-dy="86" data-compact="1" data-end="after:#end-overlay .btnrow|in:#pause-overlay" defer></script>
 <script src="/assets/s60-cameo.js?v=5" data-game="robaki" data-need="#hud" data-block="#menu,#end-overlay,#pause-overlay" data-ls="robaki_sound_v1=0" data-top="90" defer></script>
 </body>
