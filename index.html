@@ -31,7 +31,7 @@
   <meta name="twitter:description" content="Darmowa gra bez reklam w przeglądarce: nocny truck park, 60 sekund, czarne robaki o czerwonych oczach. Bez konta – zagraj w Sneaky Bugs." />
   <meta name="twitter:image" content="https://stop60.no/robaki/intro.jpg" />
   <meta name="copyright" content="© 2026 Stop60" />
-  <meta name="robaki-version" content="v4.10-hold-title" />
+  <meta name="robaki-version" content="v4.11-graphics-polish" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1"/>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1"/>
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=1"/>
@@ -361,20 +361,104 @@
     @media (prefers-reduced-motion: reduce) {
       #startBtn, #startBtn::after, .hcard.time b.low, .bar > div.hurt, #title-overlay.show-menu .logo-top, #title-overlay.show-menu .logo-main, #title-overlay.show-menu .logo-pl, #title-overlay.show-menu .menu { animation: none; }
     }
+    /* ===== v4.11 graphics polish: readable silhouettes, SPLAT juice, stop60.no chrome ===== */
+    .hcard b { font-size: 28px; }
+    .hcard.score b { font-size: 24px; }
+    .hcard.score.pop b { animation: scorePop .38s cubic-bezier(.18,.9,.28,1.25); }
+    .hcard.cab.hurtflash, .hmid.hurtflash { animation: hudHurt .34s ease; }
+    @keyframes scorePop { 0% { transform: scale(1); } 38% { transform: scale(1.32); } 100% { transform: scale(1); } }
+    @keyframes hudHurt { 0%,100% { filter: none; } 35% { filter: brightness(1.55) saturate(1.4); } }
+    .preview { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      height: clamp(64px, 12vh, 108px); margin: 2px 0 0; pointer-events: none; overflow: hidden; }
+    .preview img { display: block; width: auto; height: auto; max-height: 100%; object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,.6)); }
+    .preview .pv-truck { max-width: min(58vw, 220px); max-height: 92%; }
+    .preview .pv-bug { max-width: clamp(36px, 11vw, 56px); max-height: 88%; }
+    .preview .pv-bug-b { transform: scaleX(-1) rotate(-8deg); }
+    .menu { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "logo logo" "preview preview" "qr checks" "howto howto" "icons icons" "nick nick" "best best" "btns btns" "legal legal"; }
+    .menu .preview { grid-area: preview; }
+    .menu .checks, .menu .icons { display: none !important; }
+    .menu.fit2 .howto, .menu.fit3 .howto { grid-area: howto; display: -webkit-box; }
+    .menu .howto { font-size: clamp(13px, 2.3vh, 15px) !important; line-height: 1.35; }
+    .menu .logo { padding-top: 8px; }
+    a.s60-home { position: absolute; z-index: 8; top: calc(96px + env(safe-area-inset-top, 0px));
+      right: calc(10px + env(safe-area-inset-right, 0px)); width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; background: transparent;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent; text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,.45); }
+    a.s60-home img { width: 52px; height: 52px; display: block; border-radius: 50%; }
+    a.s60-home:active { transform: scale(.96); }
+    a.s60-home:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    #title-overlay.cold ~ a.s60-home { opacity: 0; pointer-events: none; }
+    a.endhome { position: static; width: auto; height: auto; border-radius: 999px; gap: 10px;
+      margin: 12px 0 4px; padding: 6px 14px 6px 6px; background: rgba(12,16,26,.72);
+      border: 1.5px solid rgba(255,255,255,.55); color: #fff; font: 700 14px/1 var(--font-ui);
+      letter-spacing: .4px; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+    a.endhome img { width: 40px; height: 40px; }
+    a.endhome span { color: #fff; }
+    #s60back { display: none !important; }
+    @media (max-width: 559px) {
+      #title-overlay.show-menu { padding-top: calc(52px + env(safe-area-inset-top, 0px)); }
+      .menu .logo-main { font-size: clamp(34px, 11vw, 52px); }
+      .menu .howto { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .preview { height: 70px; }
+    }
+    @media (orientation: landscape) and (min-width: 560px) {
+      .menu { max-width: 1040px; display: flex; grid-template-columns: none; }
+      .menu .mA { overflow: hidden; }
+      .menu .preview { height: clamp(64px, 18vh, 110px); }
+      .menu .preview .pv-truck { max-width: min(26vw, 240px); }
+    }
+    @media (orientation: landscape) and (max-height: 520px) {
+      a.s60-home { width: 44px; height: 44px; top: calc(50px + env(safe-area-inset-top, 0px)); }
+      a.s60-home img { width: 44px; height: 44px; }
+      .preview { height: 58px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hcard.score.pop b, .hmid.hurtflash { animation: none; }
+    }
+
   /* stop60 flags v1 */#langSw .ibtn{line-height:1}#langSw .ibtn::before{content:'';display:block;width:16px;height:11px;margin:0 auto 2px;border-radius:2px;background:no-repeat center/100% 100%;box-shadow:0 0 0 1px rgba(0,0,0,.5)}#langSw [data-lang=pl]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Crect width='16' height='10' fill='%23fff'/%3E%3Crect y='5' width='16' height='5' fill='%23dc143c'/%3E%3C/svg%3E")}#langSw [data-lang=en]::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30' preserveAspectRatio='none'%3E%3Crect width='60' height='30' fill='%23012169'/%3E%3Cpath d='M0 0l60 30M60 0L0 30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0 0l60 30M60 0L0 30' stroke='%23c8102e' stroke-width='2.4'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30 0v30M0 15h60' stroke='%23c8102e' stroke-width='6'/%3E%3C/svg%3E")}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Sneaky Bugs", "url": "https://stop60.no/robaki/", "description": "Darmowa gra bez reklam w przeglądarce: nocny truck park, 60 sekund, czarne robaki o czerwonych oczach. Bez konta – zagraj w Sneaky Bugs.", "image": "https://stop60.no/robaki/intro.jpg", "inLanguage": ["pl", "en"], "genre": ["Arcade"], "gamePlatform": "Web browser", "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "playMode": "SinglePlayer", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "NOK"}, "publisher": {"@type": "Organization", "name": "Stop60", "url": "https://stop60.no/"}, "copyrightYear": 2026}</script><link rel="stylesheet" href="/assets/s60-start.css?v=1">
 <style>
-/* ===== Robaki (Sneaky Bugs): round car-style START in the menu =====
-   Robaki's .btn is a slanted parallelogram (clip-path) -> unclip the round button.
-   The old v4.5 shine sweep (::after) would cross the power icon -> off for the round button. */
+/* Stop60 round START, inlined so local play matches /assets/logo-round.svg:
+   white ring, #e11d2a disc, white START, small .no dot. */
+button.s60-start, a.s60-start, span.s60-start{
+ --s60-red:#e11d2a; --s60-ring:#fff; --s60-size:clamp(112px,min(36vw,19vh),156px);
+ position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;
+ box-sizing:border-box!important;width:var(--s60-size)!important;height:var(--s60-size)!important;min-width:0!important;min-height:0!important;max-width:none!important;
+ margin:18px auto 14px!important;padding:0!important;
+ border:calc(var(--s60-size)*0.067) solid var(--s60-ring)!important;border-radius:50%!important;
+ background:var(--s60-red)!important; color:#fff!important;
+ font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-weight:900!important;
+ font-size:calc(var(--s60-size)*.18)!important;line-height:1!important;letter-spacing:.08em!important;text-indent:.08em;text-transform:uppercase!important;text-align:center!important;
+ text-shadow:none!important;text-decoration:none!important;
+ box-shadow:0 8px 18px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.08)!important;
+ cursor:pointer!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+ animation:s60-start-glow 2.2s ease-in-out infinite!important;filter:none!important;transform:none;
+ transition:transform .08s ease,box-shadow .08s ease!important;flex:none!important;
+}
+button.s60-start::before, a.s60-start::before, span.s60-start::before{content:none!important;display:none!important}
+button.s60-start::after, a.s60-start::after, span.s60-start::after{
+ content:"";position:absolute;right:18%;bottom:16%;
+ width:calc(var(--s60-size)*.075);height:calc(var(--s60-size)*.075);
+ border-radius:50%;background:#fff;pointer-events:none;
+}
+button.s60-start:hover, a.s60-start:hover {transform:scale(1.03)}
+button.s60-start:active, a.s60-start:active {transform:translateY(2px) scale(.97)!important;animation:none!important; box-shadow:0 3px 8px rgba(0,0,0,.35)!important}
+button.s60-start:focus-visible, a.s60-start:focus-visible {outline:4px solid #fff!important;outline-offset:6px!important}
+@keyframes s60-start-glow{
+ 0%,100%{box-shadow:0 8px 18px rgba(0,0,0,.28),0 0 0 0 rgba(225,29,42,.0)}
+ 50%{box-shadow:0 10px 22px rgba(0,0,0,.32),0 0 0 8px rgba(225,29,42,.28)}
+}
+@media (prefers-reduced-motion:reduce){ button.s60-start,a.s60-start,span.s60-start{animation:none!important;transition:none!important} }
+/* ===== Robaki (Sneaky Bugs): round START in the menu ===== */
 button#startBtn.s60-start{clip-path:none!important;flex:none!important;overflow:visible!important;margin:6px 8px 6px 0!important;--s60-size:140px}
-button#startBtn.s60-start::after{display:none!important}
 .menu .btnrow{align-items:center!important}
-/* short phones: a bit smaller so the menu (incl. nick + consent) still fits one screen */
 @media (max-height:760px){button#startBtn.s60-start{--s60-size:120px}}
 @media (max-height:660px){button#startBtn.s60-start{--s60-size:100px}}
-@media (orientation:landscape) and (max-height:520px){button#startBtn.s60-start{--s60-size:60px;margin:2px 8px 2px 0!important}}
+@media (orientation:landscape) and (max-height:520px){button#startBtn.s60-start{--s60-size:72px;margin:2px 8px 2px 0!important}}
 </style>
 </head>
 <body>
@@ -410,6 +494,11 @@ button#startBtn.s60-start::after{display:none!important}
           <span class="logo-pl" data-i18n="logoPl">Atak Czarnych Robaków</span>
           <span class="logo-sub" data-i18n="logoSub">NOCNY TRUCK PARK · 60 S</span>
         </h1>
+        <figure class="preview" aria-hidden="true">
+          <img class="pv-bug pv-bug-a" src="bug.png" alt="" width="62" height="62">
+          <img class="pv-truck" src="truck.png" alt="" width="240" height="70">
+          <img class="pv-bug pv-bug-b" src="bug.png" alt="" width="62" height="62">
+        </figure>
         <ul class="checks">
           <li><span data-i18n="chk1">60 s + premie</span><i>✓</i></li>
           <li><span data-i18n="chk2">Fale 6·8·10·12…</span><i>✓</i></li>
@@ -449,6 +538,7 @@ button#startBtn.s60-start::after{display:none!important}
         </div>
       <button id="coldSkip" class="btn ghost" type="button" data-i18n="coldSkip">POMIŃ ›</button>
       </div>
+      <a class="s60-home" id="homeBtn" href="https://stop60.no/" aria-label="stop60.no"><img src="https://stop60.no/assets/logo-round.svg" alt="" width="52" height="52" decoding="async"></a>
       <button id="sndMenu" class="sndBtn ibtn" type="button" aria-label="Dźwięk" data-i18n-aria="aSound">🔊</button>
 
       <div id="toast" role="status" aria-live="polite"></div>
@@ -476,6 +566,7 @@ button#startBtn.s60-start::after{display:none!important}
           <button id="againBtn" class="btn" type="button" data-i18n="again">JESZCZE RAZ</button>
           <button id="menuBtn" class="btn ghost" type="button" data-i18n="menu">MENU</button>
         </div>
+        <a class="s60-home endhome" id="endHome" href="https://stop60.no/" aria-label="stop60.no"><img src="https://stop60.no/assets/logo-round.svg" alt="" width="40" height="40" decoding="async"><span>stop60.no</span></a>
         <figure class="qr endqr" id="endQr" role="img" aria-label="QR: https://stop60.no/robaki/"><svg class="qrsvg" viewBox="0 0 37 37" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="37" height="37" fill="#fff"/><path transform="translate(4 4)" stroke="#000" d="M0 0.5h7m1 0h8m2 0h1m3 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m2 0h3m1 0h3m2 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h7m4 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h1m3 0h2m2 0h2m3 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h2m2 0h1m5 0h1m-21 1h1m2 0h17m1 0h1m2 0h1m1 0h3m-29 1h3m1 0h1m4 0h4m1 0h1m2 0h3m1 0h1m2 0h1m1 0h2m-28 1h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h1m8 0h2m1 0h1m-26 1h1m1 0h3m1 0h1m1 0h2m3 0h2m1 0h1m1 0h2m2 0h3m2 0h1m-29 1h1m3 0h3m3 0h1m2 0h2m2 0h2m1 0h3m5 0h1m-29 1h2m3 0h1m2 0h2m1 0h2m4 0h2m2 0h8m-28 1h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m-27 1h1m4 0h1m3 0h4m1 0h5m1 0h2m2 0h1m1 0h1m-27 1h2m1 0h4m3 0h1m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m-26 1h1m3 0h2m1 0h4m1 0h1m4 0h4m3 0h1m1 0h2m-28 1h2m1 0h6m3 0h3m1 0h4m3 0h3m2 0h1m-29 1h3m4 0h1m2 0h4m1 0h2m5 0h5m-27 1h3m1 0h1m1 0h1m1 0h1m3 0h2m4 0h1m1 0h8m-20 1h6m2 0h2m2 0h1m3 0h2m-26 1h7m1 0h2m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h2m-26 1h1m5 0h1m1 0h6m2 0h1m1 0h1m1 0h1m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h3m1 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h2m1 0h2m1 0h3m-29 1h1m5 0h1m4 0h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h1m1 0h5m1 0h10"/></svg><figcaption data-i18n="qrShare">Zeskanuj i zagraj — podaj dalej</figcaption></figure>
       </div>
 
@@ -934,7 +1025,7 @@ if (gcOn) {
   }
   let nick = (() => { try { return cleanNick(localStorage.getItem(NICK_KEY) || ''); } catch(e) { return ''; } })();
 
-  // ---------- leaderboard: shared Supabase table "scores" (same as PRĄD / POWER / STRØM), fallback: this device ----------
+  // ---------- leaderboard: shared Supabase table "scores", fallback: this device ----------
   const LB = (() => {
     const GAME = 'robaki';
     const SB_URL = 'https://oqvqvpvlmmyxivqpaifl.supabase.co';
@@ -1435,14 +1526,16 @@ if (gcOn) {
         return;
       }
       case 'car': {
-        g.fillStyle = 'rgba(0,0,0,.35)'; rr(g, o.x + 2, o.y + 4, o.w, o.h, 8); g.fill();
+        g.fillStyle = 'rgba(0,0,0,.42)'; rr(g, o.x + 2, o.y + 4, o.w, o.h, 8); g.fill();
         rr(g, o.x, o.y, o.w, o.h, 8); g.fillStyle = o.col; g.fill();
-        g.fillStyle = 'rgba(255,255,255,.14)'; g.fillRect(o.x + 5, o.y + 18, o.w - 10, Math.max(8, o.h * .36));
-        g.fillStyle = 'rgba(8,14,24,.9)'; g.fillRect(o.x + 4, o.y + 8, o.w - 8, 11); g.fillRect(o.x + 5, o.y + o.h - 18, o.w - 10, 9);
+        g.strokeStyle = 'rgba(255,255,255,.88)'; g.lineWidth = 2.2; rr(g, o.x, o.y, o.w, o.h, 8); g.stroke();
+        g.fillStyle = 'rgba(255,255,255,.22)'; g.fillRect(o.x + 5, o.y + 18, o.w - 10, Math.max(8, o.h * .36));
+        g.fillStyle = 'rgba(8,14,24,.95)'; g.fillRect(o.x + 4, o.y + 8, o.w - 8, 12); g.fillRect(o.x + 5, o.y + o.h - 18, o.w - 10, 10);
         g.fillStyle = '#111';
         g.fillRect(o.x - 1, o.y + 7, 3, 8); g.fillRect(o.x + o.w - 2, o.y + 7, 3, 8);
         g.fillRect(o.x - 1, o.y + o.h - 15, 3, 8); g.fillRect(o.x + o.w - 2, o.y + o.h - 15, 3, 8);
-        g.fillStyle = 'rgba(255,40,40,.8)'; g.fillRect(o.x + 3, o.y + o.h - 4, 5, 3); g.fillRect(o.x + o.w - 8, o.y + o.h - 4, 5, 3);
+        g.fillStyle = '#fff3b0'; g.fillRect(o.x + 3, o.y + 3, 6, 3); g.fillRect(o.x + o.w - 9, o.y + 3, 6, 3);
+        g.fillStyle = '#ff3030'; g.fillRect(o.x + 3, o.y + o.h - 5, 6, 3); g.fillRect(o.x + o.w - 9, o.y + o.h - 5, 6, 3);
         return;
       }
       case 'container': {
@@ -1624,7 +1717,12 @@ if (gcOn) {
   function updateHud() {
     const tl = Math.max(0, timeLeft);
     setT('t', tl.toFixed(1)); const low = tl < 10; if (hudCache.low !== low) { hudCache.low = low; $('t').classList.toggle('low', low); }
-    setT('s', String(score));
+    const sc = String(score);
+    if (hudCache.s !== sc) {
+      const card = document.querySelector('.hcard.score');
+      if (card && hudCache.s != null) { card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop'); }
+    }
+    setT('s', sc);
     setT('hpTxt', Math.ceil(truck.hp) + '%'); setW('hpbar', (100 * truck.hp / truck.maxHp).toFixed(1) + '%');
     const hurt = truck.hp < 30; if (hudCache.hurt !== hurt) { hudCache.hurt = hurt; $('hpbar').classList.toggle('hurt', hurt); }
     setT('waveTxt', L('hWave') + wave + ' · ' + waveSize(wave));
@@ -1757,10 +1855,11 @@ if (gcOn) {
     const sp = byHorn ? 0 : Math.min(Math.abs(truck.speed), TURBO_SPEED);
     const add = ((b.big ? 60 : 25) + Math.floor(sp * 6)) * mult;         // per bug 25..824 (SQL plausibility check)
     score += add; kills++;
-    boom(b.x, b.y, b.big ? 26 : 16, THEME.venom, 5, true); boom(b.x, b.y, 8, '#1a1208', 3); boom(b.x, b.y, 6, '#ffe08a', 3.2, true);
-    splats.push({ x: b.x, y: b.y, r: b.r * rand(1.15, 1.7), a: rand(0, 6), t: 16 }); if (splats.length > 80) splats.shift();
-    rings.push({ x: b.x, y: b.y, r: 8, t: .34, col: b.big ? '#ffd36a' : '#b6ff6a' });
-    floater(b.x, b.y - 12, '+' + add + (mult > 1 ? ' x' + mult : ''), mult > 1 ? THEME.gold : THEME.white, 13);
+    boom(b.x, b.y, b.big ? 32 : 20, THEME.venom, 6, true); boom(b.x, b.y, 10, '#1a1208', 3.4); boom(b.x, b.y, 8, '#ffe08a', 3.8, true);
+    splats.push({ x: b.x, y: b.y, r: b.r * rand(1.45, 2.1), a: rand(0, 6), t: 18, t0: 18 }); if (splats.length > 80) splats.shift();
+    rings.push({ x: b.x, y: b.y, r: 10, t: .44, col: b.big ? '#ffe08a' : '#d6ff7a' });
+    floater(b.x, b.y - 22, 'SPLAT', '#fff4b0', b.big ? 22 : 18);
+    floater(b.x, b.y - 8, '+' + add + (mult > 1 ? ' x' + mult : ''), mult > 1 ? THEME.gold : THEME.white, 14);
     bugs.splice(i, 1);
     sfx.squash(combo); vibrate(b.big ? 40 : 15); shake = Math.max(shake, b.big ? .20 : .10);
     // v4.9-hit-juice: brief warm flash on a squash, a touch longer on a combo or a big bug (the red `flash` stays damage-only)
@@ -1775,7 +1874,8 @@ if (gcOn) {
   }
   function damage(dmg) {
     if (skills.armor > 0) dmg *= 0.4;
-    truck.hp -= dmg; shake = Math.max(shake, .25); flash = .25;
+    truck.hp -= dmg; shake = Math.max(shake, .32); flash = .32;
+    const cab = document.querySelector('.hmid'); if (cab) { cab.classList.remove('hurtflash'); void cab.offsetWidth; cab.classList.add('hurtflash'); }
     if (!hpWarned && truck.hp < 30 && truck.hp > 0) { hpWarned = true; logEv('hp', L('evHp')); }
     if (truck.hp <= 0) { truck.hp = 0; endGame(false); return true; }
     return false;
@@ -2092,7 +2192,7 @@ if (gcOn) {
         shots.splice(i, 1); boom(s.x, s.y, 10, THEME.venom); splats.push({ x: s.x, y: s.y, r: 7, a: 0, t: 4, green: true }); if (splats.length > 80) splats.shift();
         if (invuln <= 0) {
           invuln = .3; sfx.hit(); vibrate(60);
-          
+          floater(truck.x, truck.y - 36, L('flVenom'), '#ff6b78', 18);
           if (damage(Math.min(14, 6 + wave * .6))) return;
         }
       }
@@ -2166,6 +2266,10 @@ if (gcOn) {
     ctx.fillStyle = '#fff4cc'; ctx.fillRect(58, -8, 4, 4); ctx.fillRect(58, 4, 4, 4);
     ctx.fillStyle = '#ff3a3a'; ctx.fillRect(-TL / 2 + 6, -9, 4, 4); ctx.fillRect(-TL / 2 + 6, 5, 4, 4);
     ctx.fillStyle = '#ffb41e'; ctx.fillRect(28, -2, 3, 4);
+    ctx.strokeStyle = 'rgba(255,244,210,.95)'; ctx.lineWidth = 2.3; ctx.lineJoin = 'round';
+    rr(ctx, -TL / 2 + 4, -TW / 2 + 1, TL - 10, TW - 2, 5); ctx.stroke();
+    rr(ctx, 16, -13, 46, 26, 6); ctx.stroke();
+    if (flash > 0) { ctx.fillStyle = 'rgba(255,70,80,' + Math.min(.45, flash * 1.4).toFixed(3) + ')'; rr(ctx, -TL / 2 + 4, -TW / 2 + 1, TL - 10, TW - 2, 5); ctx.fill(); }
     if (state === 'cold' || state === 'menu') {
       for (let i = 0; i < 3; i++) {
         const p = (clock * 1.8 + i / 3) % 1;
@@ -2193,9 +2297,19 @@ if (gcOn) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(a - Math.PI / 2 + Math.sin(wig) * .12);
     const sc = r / 14;
     ctx.scale(sc, sc * (1 + Math.sin(wig * 2) * .05));
-    ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(1, 6, 16, 10, 0, 0, 7); ctx.fill();
-    ctx.drawImage(SPR.halo, -26, -26, 52, 52);
-    ctx.lineCap = 'round'; ctx.strokeStyle = '#07070a'; ctx.lineWidth = 2.4;
+    ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.beginPath(); ctx.ellipse(1, 7, 18, 11, 0, 0, 7); ctx.fill();
+    ctx.drawImage(SPR.halo, -28, -28, 56, 56);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(255,236,180,.72)'; ctx.lineWidth = 5.4;
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 3; i++) {
+        const hipY = -6 + i * 8;
+        const swing = Math.sin(wig * 1.35 + i * 1.15 + (side < 0 ? Math.PI : 0));
+        const ex = side * (22 + swing * 4), ey = hipY + swing * 7 - 1;
+        ctx.beginPath(); ctx.moveTo(side * 7, hipY); ctx.quadraticCurveTo(side * 16, hipY + 4 + swing * 2, ex, ey); ctx.stroke();
+      }
+    }
+    ctx.strokeStyle = '#0a0a0e'; ctx.lineWidth = 2.8;
     for (const side of [-1, 1]) {
       for (let i = 0; i < 3; i++) {
         const hipY = -6 + i * 8;
@@ -2206,26 +2320,29 @@ if (gcOn) {
       }
     }
     const body = ctx.createLinearGradient(-12, -18, 14, 16);
-    body.addColorStop(0, '#3a3a44'); body.addColorStop(0.35, '#141418'); body.addColorStop(1, '#050506');
-    ctx.fillStyle = body; ctx.beginPath(); ctx.ellipse(0, -2, 11, 15, 0, 0, 7); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1;
+    body.addColorStop(0, '#5a5a68'); body.addColorStop(0.35, '#1c1c24'); body.addColorStop(1, '#07070a');
+    ctx.fillStyle = body; ctx.beginPath(); ctx.ellipse(0, -2, 11.4, 15.4, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#f4e7b4'; ctx.lineWidth = 2.1; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1;
     for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(0, -10 + i * 7, 9 - i, 3.2, 0, 0, Math.PI); ctx.stroke(); }
-    ctx.fillStyle = 'rgba(170,210,255,.16)'; ctx.beginPath(); ctx.ellipse(-4, -8, 3.5, 7, -0.5, 0, 7); ctx.fill();
-    ctx.fillStyle = 'rgba(90,200,50,.14)'; ctx.beginPath(); ctx.ellipse(4, 0, 3, 8, 0.3, 0, 7); ctx.fill();
-    ctx.fillStyle = '#101014'; ctx.beginPath(); ctx.ellipse(0, 12, 8, 6, 0, 0, 7); ctx.fill();
-    ctx.fillStyle = '#08080c'; ctx.beginPath(); ctx.ellipse(0, 18, 6.5, 5.2, 0, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#16161c'; ctx.lineWidth = 1.4;
+    ctx.fillStyle = 'rgba(190,220,255,.28)'; ctx.beginPath(); ctx.ellipse(-4, -8, 3.5, 7, -0.5, 0, 7); ctx.fill();
+    ctx.fillStyle = '#16161c'; ctx.beginPath(); ctx.ellipse(0, 12, 8.2, 6.2, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#f4e7b4'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#0c0c10'; ctx.beginPath(); ctx.ellipse(0, 18, 6.8, 5.4, 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#efe0a8'; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.strokeStyle = '#2a2a32'; ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(-3.5, 21); ctx.quadraticCurveTo(-7, 26, -3, 28); ctx.moveTo(3.5, 21); ctx.quadraticCurveTo(7, 26, 3, 28); ctx.stroke();
     const flick = Math.sin(wig * 1.6) * 2;
-    ctx.strokeStyle = '#2a2a32'; ctx.lineWidth = 1.1;
+    ctx.strokeStyle = '#d9c98a'; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(-3, 15); ctx.quadraticCurveTo(-14, 8 + flick, -18, 2); ctx.moveTo(3, 15); ctx.quadraticCurveTo(14, 6 - flick, 18, 1); ctx.stroke();
-    ctx.fillStyle = '#4a0000'; ctx.beginPath(); ctx.arc(-3.1, 17.2, 2.1, 0, 7); ctx.arc(3.1, 17.2, 2.1, 0, 7); ctx.fill();
-    ctx.fillStyle = THEME.eye; ctx.beginPath(); ctx.arc(-3.1, 17.2, 1.15, 0, 7); ctx.arc(3.1, 17.2, 1.15, 0, 7); ctx.fill();
+    ctx.fillStyle = '#5a0000'; ctx.beginPath(); ctx.arc(-3.4, 17.2, 3.1, 0, 7); ctx.arc(3.4, 17.2, 3.1, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ff2a2a'; ctx.beginPath(); ctx.arc(-3.4, 17.2, 2.15, 0, 7); ctx.arc(3.4, 17.2, 2.15, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc(-2.7, 16.6, 0.7, 0, 7); ctx.arc(4.1, 16.6, 0.7, 0, 7); ctx.fill();
     ctx.restore();
   }
   function drawEyes(list) {             // blood-red eye glow (additive)
     ctx.globalCompositeOperation = 'lighter';
-    for (const b of list) { const r = b.r, hx = b.x + Math.cos(b.a) * r * .85, hy = b.y + Math.sin(b.a) * r * .85, s = r * (1.15 + Math.sin(b.wiggle * .7) * .18); ctx.drawImage(SPR.eye, hx - s, hy - s, s * 2, s * 2); }
+    for (const b of list) { const r = b.r, hx = b.x + Math.cos(b.a) * r * .85, hy = b.y + Math.sin(b.a) * r * .85, s = r * (1.45 + Math.sin(b.wiggle * .7) * .22); ctx.drawImage(SPR.eye, hx - s, hy - s, s * 2, s * 2); }
     ctx.globalCompositeOperation = 'source-over';
   }
   function drawPickup(p) {
@@ -2255,15 +2372,26 @@ if (gcOn) {
   }
   function drawSplats(v) {
     for (const s of splats) {
-      if (!inView(v, s.x - 40, s.y - 40, s.x + 40, s.y + 40)) continue;
-      const fade = s.green ? clamp(s.t / 2.2, 0, .8) : clamp(s.t > 3 ? .72 : s.t / 3, 0, .78);
-      ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.a); ctx.globalAlpha = fade;
-      for (let k = 0; k < 6; k++) {
-        const ang = k * 1.05, rad = s.r * (0.28 + (k % 3) * 0.16);
-        ctx.fillStyle = s.green ? (k === 0 ? '#d6ff7a' : '#7dff32') : (k === 0 ? '#102006' : '#16320c');
-        ctx.beginPath(); ctx.ellipse(Math.cos(ang) * s.r * .32, Math.sin(ang) * s.r * .24, rad, rad * .62, ang, 0, 7); ctx.fill();
+      if (!inView(v, s.x - 50, s.y - 50, s.x + 50, s.y + 50)) continue;
+      const life = s.t0 || (s.green ? 4 : 16);
+      const age = clamp(1 - s.t / life, 0, 1);
+      const pop = s.green ? 1 : (age < .16 ? .45 + age / .16 * .85 : 1.18 - Math.min(age, 1) * .18);
+      const fade = s.green ? clamp(s.t / 2.2, 0, .9) : clamp(s.t > 3 ? .88 : s.t / 3, 0, .92);
+      ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.a); ctx.scale(pop, pop); ctx.globalAlpha = fade;
+      for (let k = 0; k < 8; k++) {
+        const ang = k * 0.78, rad = s.r * (0.30 + (k % 3) * 0.18);
+        ctx.fillStyle = s.green ? (k === 0 ? '#f4ffd0' : '#8cff3a') : (k % 2 ? '#1f4a0c' : '#2f6a12');
+        ctx.beginPath(); ctx.ellipse(Math.cos(ang) * s.r * .38, Math.sin(ang) * s.r * .28, rad, rad * .62, ang, 0, 7); ctx.fill();
       }
-      if (!s.green) { ctx.fillStyle = 'rgba(170,255,70,.7)'; ctx.beginPath(); ctx.arc(0, 0, s.r * .2, 0, 7); ctx.fill(); }
+      if (!s.green) {
+        ctx.fillStyle = '#d8ff6a'; ctx.beginPath(); ctx.arc(0, 0, s.r * .28, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,210,.85)'; ctx.beginPath(); ctx.arc(-s.r * .08, -s.r * .08, s.r * .1, 0, 7); ctx.fill();
+        for (let d = 0; d < 5; d++) {
+          const ang = d * 1.25 + s.a, dist = s.r * (.72 + (d % 2) * .18);
+          ctx.fillStyle = d % 2 ? '#b6ff4a' : '#3d7a16';
+          ctx.beginPath(); ctx.ellipse(Math.cos(ang) * dist, Math.sin(ang) * dist * .8, s.r * .12, s.r * .08, ang, 0, 7); ctx.fill();
+        }
+      }
       ctx.restore();
     }
     ctx.globalAlpha = 1;
